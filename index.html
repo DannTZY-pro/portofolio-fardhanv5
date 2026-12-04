@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fardhan Firmansyah | Portfolio — Cyrene Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0a1f;
+            --bg-secondary: #160f2e;
+            --card-bg: rgba(29, 20, 58, 0.65);
+            --accent-pink: #f472b6;
+            --accent-lavender: #c084fc;
+            --accent-cyan: #67e8f9;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --text-dim: #94a3b8;
+            --border-glow: rgba(244, 114, 182, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: url('cyrene-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Overlay gelap transparan agar teks tetap terbaca jelas */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-color: rgba(11, 15, 25, 0.75);
+            z-index: -2;
+        }
+
+        /* Wadah Partikel Animasi Cyrene */
+        .particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            border-radius: 50% 0 50% 0;
+            opacity: 0.7;
+            animation: fallAndSway linear infinite;
+        }
+
+        @keyframes fallAndSway {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            50% {
+                transform: translateY(50vh) translateX(35px) rotate(180deg);
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(115vh) translateX(-25px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animasi Floating & Glow untuk Foto Utama */
+        @keyframes floatProfile {
+            0%, 100% {
+                transform: translateY(0px);
+                box-shadow: 0 0 30px rgba(244, 114, 182, 0.4), 0 0 55px rgba(192, 132, 252, 0.25);
+            }
+            50% {
+                transform: translateY(-12px);
+                box-shadow: 0 12px 42px rgba(244, 114, 182, 0.65), 0 0 75px rgba(103, 232, 249, 0.35);
+            }
+        }
+
+        /* Animasi Masuk Hero saat Halaman Dibuka */
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi Scroll Reveal untuk Section & Kartu */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 10, 31, 0.78);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(244, 114, 182, 0.15);
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            position: relative;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-pink);
+            text-shadow: 0 0 12px rgba(244, 114, 182, 0.6);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 8%;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #ffffff, #fbcfe8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 45px;
+        }
+
+        /* Hero / Home Section */
+        #home {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 130px;
+            min-height: 100vh;
+        }
+
+        .hero-text {
+            max-width: 620px;
+            animation: heroFadeIn 1s ease-out forwards;
+        }
+
+        .subtitle-top {
+            display: inline-block;
+            color: var(--accent-pink);
+            background: rgba(244, 114, 182, 0.12);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-lavender), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 18px;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(192, 132, 252, 0.4);
+            color: #e9d5ff;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .hero-badge:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-pink);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-lavender));
+            color: #0f0a1f;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.35);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.55s ease;
+        }
+
+        .btn:hover::after {
+            left: 140%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(244, 114, 182, 0.55);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 26px;
+            border: 1px solid rgba(103, 232, 249, 0.5);
+            color: var(--accent-cyan);
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.25s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(103, 232, 249, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: heroFadeIn 1.1s ease-out forwards;
+        }
+
+        .hero-image img {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 24px;
+            border: 3px solid var(--accent-pink);
+            animation: floatProfile 4.5s ease-in-out infinite;
+        }
+
+        /* About Section */
+        #about {
+            background-color: rgba(22, 15, 46, 0.4);
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .code-icon {
+            color: var(--accent-pink);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .about-card h3 {
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 22px 0;
+            padding: 18px;
+            background: rgba(15, 10, 31, 0.7);
+            border-radius: 14px;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .bio-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+        }
+
+        .bio-item strong {
+            font-size: 0.95rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .hobby-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hobby-section h4 {
+            color: var(--accent-pink);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .hobby-item {
+            background: rgba(244, 114, 182, 0.18);
+            color: #fbcfe8;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            transition: transform 0.25s, background 0.25s;
+        }
+
+        .hobby-item:hover {
+            transform: scale(1.06);
+            background: rgba(244, 114, 182, 0.32);
+        }
+
+        /* Skills & Minat Section */
+        #skills {
+            background-color: rgba(22, 15, 46, 0.4);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.25);
+        }
+
+        .skill-card h3 {
+            color: var(--accent-cyan);
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(103, 232, 249, 0.15);
+            color: #cffafe;
+            border: 1px solid rgba(103, 232, 249, 0.35);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: transform 0.2s;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Riwayat Pendidikan Section */
+        #pendidikan {
+            background-color: rgba(22, 15, 46, 0.5);
+        }
+
+        .timeline {
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            border-left: 2px solid var(--accent-pink);
+            padding-left: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 25px 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glow);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(6px);
+            border-color: var(--accent-cyan);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 28px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 12px var(--accent-pink);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            color: var(--accent-pink);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Projects / Karya Section */
+        #projects {
+            background-color: rgba(22, 15, 46, 0.4);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid rgba(244, 114, 182, 0.32);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(244, 114, 182, 0.3);
+        }
+
+        .project-tag {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.78rem;
+            color: var(--accent-lavender);
+            background: rgba(192, 132, 252, 0.18);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* My Bini Section */
+        #my-bini {
+            background-color: rgba(22, 15, 46, 0.5);
+        }
+
+        .bini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .bini-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border-glow);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .bini-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 14px 36px rgba(244, 114, 182, 0.4);
+        }
+
+        .bini-photo {
+            width: 210px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid var(--accent-pink);
+            box-shadow: 0 0 25px rgba(244, 114, 182, 0.35);
+            margin: 0 auto 18px;
+            display: block;
+            background-color: var(--bg-primary);
+            transition: transform 0.35s ease;
+        }
+
+        .bini-card:hover .bini-photo {
+            transform: scale(1.04);
+        }
+
+        .bini-card h3 {
+            color: #ffffff;
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+
+        .bini-card p {
+            color: #fbcfe8;
+            font-size: 0.9rem;
+        }
+
+        /* Quote Section */
+        #quote {
+            background-color: rgba(22, 15, 46, 0.4);
+            text-align: center;
+            min-height: 60vh;
+        }
+
+        .motto-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 45px 35px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border-radius: 22px;
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            box-shadow: 0 0 50px rgba(192, 132, 252, 0.25);
+        }
+
+        .motto-label {
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        #quote h2 {
+            font-size: 1.9rem;
+            font-style: italic;
+            color: #ffffff;
+            margin: 0 auto 15px;
+        }
+
+        .quote-author {
+            color: var(--accent-pink);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: rgba(22, 15, 46, 0.5);
+            text-align: center;
+            min-height: 55vh;
+        }
+
+        #contact p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .social-btn {
+            padding: 12px 26px;
+            border: 1px solid var(--accent-pink);
+            color: #fbcfe8;
+            background: rgba(244, 114, 182, 0.12);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-lavender));
+            color: #0f0a1f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.45);
+        }
+
+        /* Tombol Kembali di Halaman Bawah */
+        .back-to-top-wrap {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            color: #0f0a1f;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        /* Maskot Chibi Cyrene Melayang di Pojok Kanan Bawah */
+        .chibi-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 22px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .chibi-bubble {
+            background: rgba(29, 20, 58, 0.92);
+            color: #fbcfe8;
+            border: 1px solid rgba(244, 114, 182, 0.5);
+            padding: 8px 14px;
+            border-radius: 14px 14px 4px 14px;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.25);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            max-width: 210px;
+            text-align: center;
+        }
+
+        .chibi-widget:hover .chibi-bubble,
+        .chibi-bubble.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chibi-img {
+            width: 95px;
+            height: auto;
+            filter: drop-shadow(0 6px 14px rgba(244, 114, 182, 0.45));
+            animation: chibiBounce 3s ease-in-out infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .chibi-widget:hover .chibi-img {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        @keyframes chibiBounce {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #090614;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(244, 114, 182, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-badges, .hero-actions {
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+            .hero-image img {
+                width: 240px;
+                height: 240px;
+            }
+            nav {
+                display: none;
+            }
+            .chibi-img {
+                width: 75px;
+            }
+            .chibi-widget {
+                bottom: 14px;
+                right: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Wadah Partikel Animasi -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Navbar -->
+    <header>
+        <a href="#home" class="logo">FARDHAN<span>.</span></a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#pendidikan">Pendidikan</a>
+            <a href="#projects">Karya</a>
+            <a href="#my-bini">My Bini</a>
+            <a href="#quote">Quote</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero-text">
+            <div class="subtitle-top">✦ HELLO, WELCOME TO MY UNIVERSE</div>
+            <h1>I'm Fardhan Firmansyah</h1>
+            <h3>Informatics Engineering Student • UHAMKA</h3>
+            <p>Mahasiswa Teknik Informatika Universitas Muhammadiyah Prof. Dr. HAMKA yang tertarik dengan dunia teknologi, pemrograman web, fotografi, dan pengembangan digital.</p>
+            
+            <div class="hero-badges">
+                <span class="hero-badge">🎓 Teknik Informatika</span>
+                <span class="hero-badge">💻 Web & IT Enthusiast</span>
+                <span class="hero-badge">📸 Photography & Gaming</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#about" class="btn">Explore More</a>
+                <a href="#my-bini" class="btn-outline">Lihat My Bini</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="dhan1.jpg" alt="Foto Fardhan Firmansyah">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="reveal">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Mengenal lebih dekat profil singkat, ketertarikan, dan hobi saya</p>
+            <div class="about-card">
+                <span class="code-icon">&lt;/&gt;</span>
+                <h3>Fardhan Firmansyah</h3>
+                <p>Saya merupakan mahasiswa Universitas Muhammadiyah Prof. Dr. HAMKA (UHAMKA) jurusan Teknik Informatika. Saya senang mengeksplorasi teknologi baru, membangun tampilan web, serta mengabadikan momen lewat kamera.</p>
+                
+                <div class="bio-grid">
+                    <div class="bio-item">
+                        <span>Nama Lengkap</span>
+                        <strong>Fardhan Firmansyah</strong>
+                    </div>
+                    <div class="bio-item">
+                        <span>Perguruan Tinggi</span>
+                        <strong>UHAMKA</strong>
+                    </div>
+                    <div class="bio-item">
+                        <span>Program Studi</span>
+                        <strong>Teknik Informatika</strong>
+                    </div>
+                    <div class="bio-item">
+                        <span>Status</span>
+                        <strong>Mahasiswa Aktif</strong>
+                    </div>
+                </div>
+
+                <div class="hobby-section">
+                    <h4>Hobi & Aktivitas Favorit</h4>
+                    <ul class="hobby-list">
+                        <li class="hobby-item">🎮 Gaming</li>
+                        <li class="hobby-item">🎤 Bernyanyi</li>
+                        <li class="hobby-item">📷 Memotret</li>
+                        <li class="hobby-item">🍜 Makan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="reveal">
+            <h2 class="section-title">Skills & Minat</h2>
+            <p class="section-subtitle">Bidang teknologi dan kreativitas yang sedang saya pelajari dan tekuni</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🌐 Web Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">Responsive Design</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">Vercel</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>💻 Dasar Pemrograman</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C / C++</span>
+                        <span class="skill-tag">Algoritma</span>
+                        <span class="skill-tag">Logika Informatika</span>
+                        <span class="skill-tag">VS Code</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>🎨 Kreatif & Hobi</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Fotografi</span>
+                        <span class="skill-tag">Photo Editing</span>
+                        <span class="skill-tag">Musik & Vokal</span>
+                        <span class="skill-tag">Gaming</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Riwayat Pendidikan Section -->
+    <section id="pendidikan">
+        <div class="reveal">
+            <h2 class="section-title">Riwayat Pendidikan</h2>
+            <p class="section-subtitle">Perjalanan pendidikan formal saya hingga saat ini</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-year">2026 - Sekarang</span>
+                    <h3>Universitas Muhammadiyah Prof. Dr. HAMKA (UHAMKA)</h3>
+                    <p>S1 Teknik Informatika</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2023 - 2026</span>
+                    <h3>SMA Negeri 93 Jakarta</h3>
+                    <p>Pendidikan Menengah Atas</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2020 - 2023</span>
+                    <h3>SMP Negeri 263 Jakarta</h3>
+                    <p>Pendidikan Menengah Pertama</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects / Karya Section -->
+    <section id="projects">
+        <div class="reveal">
+            <h2 class="section-title">Karya & Aktivitas</h2>
+            <p class="section-subtitle">Beberapa proyek sederhana dan dokumentasi aktivitas saya</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div>
+                        <span class="project-tag">Web Portfolio</span>
+                        <h3>Personal Biodata Website</h3>
+                        <p>Website portofolio pribadi berbasis HTML & CSS yang di-hosting menggunakan GitHub dan Vercel.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <span class="project-tag">Tugas Kuliah</span>
+                        <h3>Latihan Algoritma & C++</h3>
+                        <p>Kumpulan program dasar logika pemrograman menggunakan Dev-C++ dan Visual Studio Code.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <span class="project-tag">Fotografi</span>
+                        <h3>Galeri Jepretan Pribadi</h3>
+                        <p>Eksplorasi sudut pandang, pencahayaan, dan komposisi foto sebagai bagian dari hobi memotret.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bini Section -->
+    <section id="my-bini">
+        <div class="reveal">
+            <h2 class="section-title">My Bini</h2>
+            <p class="section-subtitle">Karakter favorit pilihan saya</p>
+            <div class="bini-grid">
+                <div class="bini-card">
+                    <img src="itsuki.jpg" alt="Foto Itsuki" class="bini-photo">
+                    <h3>Itsuki</h3>
+                    <p>✦ The Quintessential Quintuplets #1</p>
+                </div>
+
+                <div class="bini-card">
+                    <img src="cyrene1.jpg" alt="Foto Cyrene" class="bini-photo">
+                    <h3>Cyrene</h3>
+                    <p>✦ Honkai Star Rail #2</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section id="quote">
+        <div class="reveal">
+            <div class="motto-box">
+                <div class="motto-label">✦ MY PERSONAL MOTTO ✦</div>
+                <h2>"Lakukanlah apa yang kamu suka sebelum menyesal di kemudian hari"</h2>
+                <p class="quote-author">— Fardhan Firmansyah</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="reveal">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>Terhubung dengan saya melalui media sosial atau email di bawah ini:</p>
+            <div class="social-links">
+                <a href="https://instagram.com/dhanntakatou_" target="_blank" class="social-btn">Instagram</a>
+                <a href="mailto:sayagaming79@gmail.com" class="social-btn">Email</a>
+            </div>
+
+            <div class="back-to-top-wrap">
+                <a href="https://hengker520.github.io/Biodata_Kelas_1B_TI_26/Biodata.html" class="back-to-top">Kembali</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Fardhan Firmansyah. All Rights Reserved.
+    </footer>
+
+    <!-- Maskot Chibi Cyrene Interaktif -->
+    <div class="chibi-widget" id="chibiWidget" title="Klik Cyrene!">
+        <div class="chibi-bubble" id="chibiBubble">Halo! Selamat datang di web Fardhan~ ✦</div>
+        <img src="cyrene-chibi.png" alt="Chibi Cyrene" class="chibi-img">
+    </div>
+
+    <!-- Script untuk Partikel Cyrene, Scroll Reveal & Chibi -->
+    <script>
+        // 1. Membuat partikel kelopak cahaya Cyrene melayang
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#f472b6', '#c084fc', '#67e8f9', '#fbcfe8'];
+
+        for (let i = 0; i < 24; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 8 + 5;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${Math.random() * 100}%`;
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            petal.style.boxShadow = `0 0 10px ${petal.style.background}`;
+            petal.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            petal.style.animationDelay = `${Math.random() * 10}s`;
+            particlesContainer.appendChild(petal);
+        }
+
+        // 2. Animasi muncul perlahan saat section terlihat di layar
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // 3. Interaksi Klik Chibi Cyrene
+        const chibiWidget = document.getElementById('chibiWidget');
+        const chibiBubble = document.getElementById('chibiBubble');
+        const chibiQuotes = [
+            "Halo! Selamat datang di web Fardhan~ ✦",
+            "Enjoy in my web:) ♪",
+            "Semangat ngodingnya! ✨",
+            "Lakukan apa yang kamu suka sebelum menyesal~ 💫"
+        ];
+        let quoteIdx = 0;
+
+        chibiWidget.addEventListener('click', () => {
+            quoteIdx = (quoteIdx + 1) % chibiQuotes.length;
+            chibiBubble.textContent = chibiQuotes[quoteIdx];
+            chibiBubble.classList.add('show');
+        });
+    </script>
+
+</body>
+</html>
